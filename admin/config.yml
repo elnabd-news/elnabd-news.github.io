@@ -1,0 +1,58 @@
+backend:
+  name: git-gateway
+  branch: main
+
+locale: ar
+media_folder: "public/photos"
+public_folder: "/photos"
+
+site_url: https://elnabd.netlify.app
+display_url: https://elnabd.netlify.app
+
+collections:
+  - name: "articles"
+    label: "المقالات"
+    label_singular: "مقال"
+    folder: "content/articles"
+    create: true
+    slug: "{{fields.slug}}"
+    extension: "md"
+    format: "frontmatter"
+    preview_path: "articles/{{slug}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { name: "title", label: "العنوان", widget: "string" }
+      - name: "slug"
+        label: "الرابط (إنجليزي قصير)"
+        widget: "string"
+        hint: "حروف إنجليزية صغيرة وأرقام وشرطات فقط، مثال: ad-spend-2027"
+        pattern: ["^[a-z0-9-]+$", "حروف إنجليزية صغيرة وأرقام وشرطات فقط"]
+      - name: "category"
+        label: "القسم"
+        widget: "select"
+        options:
+          - { label: "حوادث", value: "accidents" }
+          - { label: "فن", value: "arts" }
+          - { label: "اقتصاد", value: "economy" }
+          - { label: "قضايا", value: "issues" }
+          - { label: "عرب وعالم", value: "world" }
+          - { label: "رياضة", value: "sports" }
+          - { label: "تكنولوجيا", value: "tech" }
+          - { label: "تسويق", value: "marketing" }
+          - { label: "متداول", value: "mutadawal" }
+      - { name: "dek", label: "الملخص", widget: "text", hint: "جملة أو جملتين تظهر تحت العنوان." }
+      - { name: "date", label: "التاريخ", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { name: "read_minutes", label: "دقائق القراءة", widget: "number", default: 5, value_type: "int", min: 1, max: 60 }
+      - { name: "lead", label: "الخبر الرئيسي؟", widget: "boolean", default: false, required: false }
+      - { name: "breaking", label: "عاجل؟ (يظهر في شريط عاجل أعلى الرئيسية)", widget: "boolean", default: false, required: false }
+      - { name: "image", label: "الصورة", widget: "image", required: false }
+      - { name: "image_alt", label: "وصف الصورة (للوصول والبحث)", widget: "string", required: false }
+      - { name: "image_caption", label: "تعليق تحت الصورة", widget: "string", required: false }
+      - name: "sources"
+        label: "المصادر"
+        widget: "list"
+        required: false
+        fields:
+          - { name: "label", label: "اسم المصدر", widget: "string" }
+          - { name: "url", label: "الرابط", widget: "string" }
+      - { name: "body", label: "نص المقال", widget: "markdown" }
